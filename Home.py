@@ -105,3 +105,79 @@ with col4:
 
 st.markdown("---")
 st.caption("Built with ❤️ using Python, Streamlit and Machine Learning")
+
+st.markdown("""
+<style>
+.ai-floating-button {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 62px;
+    height: 62px;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #171522, #252039);
+    color: white;
+
+    border: 1px solid rgba(154, 118, 255, 0.65);
+    border-radius: 50%;
+
+    font-size: 27px;
+    text-decoration: none;
+
+    box-shadow:
+        0 0 18px rgba(154, 118, 255, 0.35),
+        0 6px 20px rgba(0, 0, 0, 0.45);
+
+    transition: all 0.25s ease;
+}
+
+.ai-floating-button:hover {
+    transform: scale(1.08);
+    border-color: #B7D1FF;
+
+    box-shadow:
+        0 0 25px rgba(154, 118, 255, 0.55),
+        0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.ai-floating-button::after {
+    content: "AI Assistant";
+    position: absolute;
+    right: 72px;
+
+    background: #171522;
+    color: #B7D1FF;
+
+    padding: 7px 11px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(5px);
+
+    transition: all 0.2s ease;
+}
+
+.ai-floating-button:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+</style>
+
+<a class="ai-floating-button"
+   href="/AI_Assistant"
+   target="_self"
+   aria-label="Open AI Assistant">
+    🤖
+</a>
+""", unsafe_allow_html=True)

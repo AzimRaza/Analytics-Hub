@@ -4,6 +4,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 from utils.model_loader import load_model
+from assistant.context_builder import build_context
 
 # MODEL
 
@@ -130,6 +131,24 @@ if predict_btn:
 
     prediction = model.predict(input_data)
     result = grade_encoder.inverse_transform(prediction)[0]
+
+    st.session_state["assistant_context"] = build_context(
+        module_name="Student Performance",
+        inputs={
+            "Technology": technology,
+            "Welcome_test": welcome_test,
+            "Presentation": presentation,
+            "Mini_projects": mini_projects,
+            "Hrskills": hrskills,
+            "Project_presentation": project_presentation,
+            "Project_submission": project_submission,
+            "Attendance": attendance,
+            "Discipline": discipline,
+        },
+        result={
+            "predicted_grade": result
+        }
+    )
 
     st.session_state.result = result
 

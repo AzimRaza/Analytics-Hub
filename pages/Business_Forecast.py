@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from sklearn.linear_model import LinearRegression
+from assistant.context_builder import build_context
 
 warnings.filterwarnings("ignore")
 
@@ -111,6 +112,16 @@ if uploaded_file:
         st.warning("No data found for selected filters")
         st.stop()
 
+    st.session_state["assistant_context"] = build_context(
+        module_name="Business Forecast",
+        inputs={
+            "Technology": selected_tech,
+            "College": selected_college,
+            "Location": selected_location,
+        },
+        result=None
+    )
+
     # =========================
     # MONTHLY AGGREGATION
     # =========================
@@ -139,6 +150,21 @@ if uploaded_file:
         "Month": future_date.strftime('%b %Y'),
         "Predicted": np.round(y_pred).astype(int)
     })
+
+    st.session_state["assistant_context"] = build_context(
+        module_name="Business Forecast",
+        inputs={
+            "Technology": selected_tech,
+            "College": selected_college,
+            "Location": selected_location,
+        },
+        result={
+            "total": int(y_pred.sum()),
+            "average": int(y_pred.mean()),
+            "peak": int(y_pred.max()),
+            "monthly_forecast": forecast_df.to_dict("records"),
+        }
+    )
 
     # =========================
     # RIGHT PANEL (RESULTS)

@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.tree import DecisionTreeRegressor
+from assistant.context_builder import build_context
 
 warnings.filterwarnings("ignore")
 
@@ -142,6 +143,16 @@ if uploaded_file:
 
             input_data = [1 if lang in selected_langs else 0 for lang in X.columns]
             predicted_package = model.predict([input_data])[0]
+
+            st.session_state["assistant_context"] = build_context(
+                module_name="Language vs Placement",
+                inputs={
+                    "Known_Languages": selected_langs
+                },
+                result={
+                    "predicted_package": round(float(predicted_package), 2)
+                }
+            )
 
             st.markdown(f"""
             <div class="card" style="text-align:center;">

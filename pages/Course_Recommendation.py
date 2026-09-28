@@ -9,6 +9,7 @@ import seaborn as sns
 import streamlit as st
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import LabelEncoder
+from assistant.context_builder import build_context
 
 warnings.filterwarnings("ignore")
 #load and pre-process data
@@ -267,6 +268,23 @@ with col2:
             )
 
         ml_recommendations = ml_recommendations[:3]
+
+        st.session_state["assistant_context"] = build_context(
+        module_name="Course Recommendation",
+        inputs={
+            "Branch": selected_branch,
+            "College": selected_college,
+            "Course": selected_course,
+            "Year": selected_year,
+        },
+        result=[
+            {
+                "subject": subject,
+                "confidence": float(score)
+            }
+            for subject, score in ml_recommendations
+            ]   
+        )
 
         st.success("Prediction Ready 🎯")
 

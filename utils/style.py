@@ -84,5 +84,22 @@ def apply_css():
         backdrop-filter: blur(6px);
     }
 
+    .ai-title {
+        color: #9A76FF !important;
+        font-size: 40px !important;
+        font-weight: 800 !important;
+    }
+
+    .ai-subtitle {
+        color: #B7D1FF !important;
+        font-size: 17px !important;
+    }
+
+    .ai-divider {
+        border-bottom: 3px solid #9A76FF;
+        width: 180px;
+        margin: 12px auto 20px auto;
+    }
+
     </style>
     """, unsafe_allow_html=True)
